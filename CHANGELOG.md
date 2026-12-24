@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Bumped dev dependencies: `@types/node` 26.6.5, `@vscode/vsce` 4.0.0 and ovsx 1.3.0. `@vscode/vsce` 4 and ovsx 1.3 require Node.js 22, which CI and the release workflow already use. No runtime behaviour change (still zero runtime dependencies).
+- Bumped dev dependencies: TypeScript 7.1.2, `@types/node` 26.6.12, `@vscode/vsce` 4.1.1 and ovsx 1.5.0. `@vscode/vsce` 4 and ovsx 1.3 or later require Node.js 22, which CI and the release workflow already use. No runtime behaviour change (still zero runtime dependencies).
+- Updated transitive dependencies of the publishing tools with `npm audit fix`, which clears every high-severity advisory. The remaining moderate `minimatch` advisory comes from `@vscode/vsce` and has no compatible fix yet. None of these packages ship in the extension.
 - ovsx 1.3.0 no longer writes the personal access token to error messages or CI logs, adds a request inactivity timeout, and no longer leaves a partial file behind when a download fails.
 - Dependabot no longer proposes minor updates of `@types/vscode`. The version must match `engines.vscode`, and the CI `vsce package` step rejects a newer `@types/vscode`.
 
